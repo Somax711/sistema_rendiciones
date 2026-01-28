@@ -1,19 +1,13 @@
 
 ## Sistema de Rendiciones Flask
 
-Si ya tienes Python y MySQL instalados, sigue estos pasos para tener el sistema funcionando en minutos.
-
----
-
 ##  Pasos Rápidos
 
-### 1. Preparar Entorno (1 min)
+### 1. Preparar Entorno
 
 ```bash
 # Crear carpeta y entrar
 mkdir sistema-rendiciones && cd sistema-rendiciones
-
-# Copiar todos los archivos del proyecto aquí
 
 # Crear entorno virtual
 python -m venv venv
@@ -25,13 +19,13 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### 2. Instalar Dependencias (2 min)
+### 2. Instalar Dependencias 
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configurar Base de Datos (30 seg)
+### 3. Configurar Base de Datos 
 
 ```bash
 # Conectar a MySQL
@@ -42,7 +36,7 @@ CREATE DATABASE rendiciones_primar CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode
 EXIT;
 ```
 
-### 4. Configurar Variables de Entorno (30 seg)
+### 4. Configurar Variables de Entorno 
 
 ```bash
 # Copiar archivo de ejemplo
@@ -56,17 +50,17 @@ cp .env.example .env
 Contenido mínimo del `.env`:
 ```env
 SECRET_KEY=mi-clave-secreta-temporal
-DATABASE_URL=mysql+pymysql://root:TU_PASSWORD@localhost/rendiciones_primar
+DATABASE_URL=mysql+pymysql://root:Admin1234@localhost/rendiciones_primar
 FLASK_ENV=development
 ```
 
-### 5. Inicializar Sistema (30 seg)
+### 5. Inicializar Sistema
 
 ```bash
 python init_db.py
 ```
 
-### 6. ¡Iniciar! (10 seg)
+### 6. Iniciar
 
 ```bash
 python app.py
@@ -76,7 +70,7 @@ Abrir navegador: **http://localhost:5000**
 
 **Login**:
 - Email: `admin@primar.cl`
-- Password: `Admin123!`
+- Password: `Admin1234!`
 
 ---
 
@@ -151,7 +145,7 @@ python create_admin.py
 # Crear ejecutable
 python build_exe.py
 
-# Reiniciar base de datos (¡cuidado! borra todo)
+# Reiniciar base de datos ( borra todo)
 python init_db.py
 ```
 
@@ -163,7 +157,7 @@ python init_db.py
 ```bash
 # Recrear usuario admin
 python init_db.py
-# Esto recreará el usuario con password: Admin123!
+# Esto recreará el usuario con password: Admin1234!
 ```
 
 **No puedo subir archivos:**
@@ -175,10 +169,6 @@ mkdir -p uploads/comprobantes
 **Error "Access Denied" en MySQL:**
 ```bash
 # Verificar password en .env
-# Debe ser el mismo que usas en: mysql -u root -p
-```
-
----
 
 ##  Acceso desde Otros Dispositivos
 
@@ -211,4 +201,4 @@ El sistema está funcionando. Ahora puedes:
 -  Generar reportes
 -  Exportar a Excel
 
-**¿Necesitas más ayuda?** → Consulta la documentación completa en README.md
+**Necesitas más ayuda?** → Consulta la documentación completa en README.md

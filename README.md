@@ -1,10 +1,15 @@
-# 📋 Sistema de Rendiciones - Flask
+#Sistema de Rendiciones - Flask
 
 Sistema completo de gestión de rendiciones (gastos) desarrollado en Python Flask. 
 
 ##  Características
 
 ### Autenticación y Seguridad
+-  Login con usuario y contraseña
+-  Recuperación de contraseña por email
+-  Autenticación de dos factores (MFA/2FA) opcional
+-  Encriptación de contraseñas con BCrypt
+-  Sesiones seguras
 -  Login con usuario y contraseña
 -  Recuperación de contraseña por email
 -  Autenticación de dos factores (MFA/2FA) opcional
@@ -22,6 +27,9 @@ Sistema completo de gestión de rendiciones (gastos) desarrollado en Python Flas
 -  Flujo de aprobación con roles
 -  Notificaciones automáticas
 -  Historial de aprobaciones
+-  Flujo de aprobación con roles
+-  Notificaciones automáticas
+-  Historial de aprobaciones
 
 ### Roles de Usuario
 - **Admin**: Control total del sistema
@@ -29,6 +37,10 @@ Sistema completo de gestión de rendiciones (gastos) desarrollado en Python Flas
 - **Usuario**: Crear y gestionar sus rendiciones
 
 ### Reportes
+-  Exportación a Excel
+-  Reportes por fecha, usuario, estado
+-  Dashboard con estadísticas
+-  Gráficos y métricas
 -  Exportación a Excel
 -  Reportes por fecha, usuario, estado
 -  Dashboard con estadísticas
@@ -49,7 +61,7 @@ pip (gestor de paquetes Python)
 ```bash
 # Si tienes el código en un ZIP, descomprímelo
 # O clona desde repositorio:
-git clone [URL_REPOSITORIO]
+git clone [https://github.com/Somax711/sistema_rendiciones]
 cd sistema-rendiciones-flask
 ```
 
@@ -85,7 +97,6 @@ CREATE DATABASE rendiciones_primar CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode
 cp .env.example .env
 
 # Editar .env con tus datos
-# Especialmente DATABASE_URL y configuración de email
 ```
 
 ### Paso 6: Inicializar Base de Datos
@@ -97,7 +108,7 @@ python init_db.py
 
 Credenciales por defecto:
 - **Email**: admin@primar.cl
-- **Contraseña**: Admin123!
+- **Contraseña**: Admin1234!
 
 ### Paso 7: Ejecutar la Aplicación
 
@@ -108,6 +119,7 @@ python app.py
 La aplicación estará disponible en: **http://localhost:5000**
 
 ##  Crear Ejecutable (Opcional)
+##  Crear Ejecutable (Opcional)
 
 Para crear un ejecutable standalone de Windows:
 
@@ -117,6 +129,7 @@ python build_exe.py
 
 El ejecutable se creará en `dist/SistemaRendiciones.exe`
 
+##  Estructura del Proyecto
 ##  Estructura del Proyecto
 
 ```
@@ -164,7 +177,7 @@ sistema-rendiciones-flask/
     └── filters.py             # Filtros Jinja2
 ```
 
-## 🔧 Configuración Detallada
+##  Configuración Detallada
 
 ### Base de Datos
 
@@ -215,7 +228,7 @@ MAIL_SERVER=smtp.mail.yahoo.com
 MAIL_PORT=587
 ```
 
-## 👥 Gestión de Usuarios
+##  Gestión de Usuarios
 
 ### Crear Usuario Administrador
 
@@ -242,7 +255,7 @@ with app.app_context():
     db.session.commit()
 ```
 
-## 📊 Uso del Sistema
+##  Uso del Sistema
 
 ### Como Usuario
 
@@ -278,6 +291,12 @@ with app.app_context():
 -  Sanitización de inputs
 -  Sesiones con timeout
 -  Headers de seguridad HTTP
+-  Contraseñas hasheadas con BCrypt
+-  Protección CSRF en todos los formularios
+-  Validación de tipos de archivo
+-  Sanitización de inputs
+-  Sesiones con timeout
+-  Headers de seguridad HTTP
 
 ### Recomendaciones Producción
 
@@ -288,6 +307,7 @@ with app.app_context():
 5. **Limitar intentos de login**
 6. **Monitoreo de logs**
 
+##  Solución de Problemas
 ##  Solución de Problemas
 
 ### Error: "Can't connect to MySQL server"
@@ -372,9 +392,11 @@ docker run -p 5000:5000 -d sistema-rendiciones
 ```
 
 ##  Licencia
+##  Licencia
 
 Este proyecto es privado y propietario.
 
+##  Soporte
 ##  Soporte
 
 Para reportar problemas o solicitar ayuda:
@@ -388,5 +410,3 @@ Para reportar problemas o solicitar ayuda:
 - [Bootstrap 5 Documentation](https://getbootstrap.com/docs/5.3/)
 
 ---
-
-**Desarrollado con ❤️ para Primar**

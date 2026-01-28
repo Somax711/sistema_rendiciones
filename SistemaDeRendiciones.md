@@ -44,7 +44,7 @@ Sistema completo de gestión de rendiciones (gastos) con autenticación, roles d
 - jQuery
 - PyInstaller (para ejecutable)
 
-## 📦 Instalación Paso a Paso
+##  Instalación Paso a Paso
 
 ### Paso 1: Preparar el Entorno
 
@@ -80,10 +80,6 @@ Crear archivo `.env` en la raíz:
 ```env
 # Base de datos
 DATABASE_URL=mysql+pymysql://root:password@localhost/rendiciones_primar
-
-# Seguridad
-SECRET_KEY=tu-clave-super-secreta-aqui-cambiar-en-produccion
-FLASK_ENV=development
 
 # Email (para recuperación de contraseña)
 MAIL_SERVER=smtp.gmail.com
@@ -203,7 +199,7 @@ Después de la instalación:
 
 ```
 Usuario: admin@primar.cl
-Contraseña: Admin123!
+Contraseña: Admin1234!
 Rol: Administrador
 ```
 
@@ -227,7 +223,7 @@ Rol: Administrador
 5. Sistema genera notificación al usuario
 6. **Admin** puede ver reportes y estadísticas
 
-## 🚀 Despliegue en Producción
+##  Despliegue en Producción
 
 ### Opción 1: Ejecutable Windows
 
@@ -396,12 +392,3 @@ mkdir uploads/comprobantes
 - Fácil de mantener y extender
 - Compatible con Windows/Linux/Mac
 - Puede convertirse en ejecutable
-
-##  Siguiente Paso
-
-**Lee QUICK_START.md para empezar en 5 minutos!**
-
----
-
-**Desarrollado para replicar sistema ASP.NET Core a Python Flask**
-**Código completo, documentado y listo para usar** 🎉

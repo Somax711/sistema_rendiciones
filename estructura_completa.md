@@ -1,4 +1,4 @@
-# 📁 Estructura Completa del Proyecto
+#  Estructura Completa del Proyecto
 
 ## Sistema de Rendiciones - Python Flask
 
