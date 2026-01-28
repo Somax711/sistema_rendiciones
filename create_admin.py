@@ -1,6 +1,3 @@
-#!/usr/bin/env python
-"""Script para crear un usuario administrador"""
-
 from app import create_app
 from models import db, User
 import getpass

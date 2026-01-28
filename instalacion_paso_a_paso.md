@@ -1,12 +1,10 @@
-# 🚀 Guía de Instalación Paso a Paso
-
 ## Sistema de Rendiciones - Python Flask
 
 Esta guía te llevará desde cero hasta tener el sistema funcionando completamente.
 
 ---
 
-## 📋 Tabla de Contenidos
+##  Tabla de Contenidos
 
 1. [Requisitos del Sistema](#requisitos-del-sistema)
 2. [Instalación de Requisitos Previos](#instalación-de-requisitos-previos)
@@ -21,7 +19,7 @@ Esta guía te llevará desde cero hasta tener el sistema funcionando completamen
 
 ---
 
-## ✅ Requisitos del Sistema
+##  Requisitos del Sistema
 
 ### Mínimos:
 - **Sistema Operativo**: Windows 10+, Linux, macOS
@@ -36,14 +34,14 @@ Esta guía te llevará desde cero hasta tener el sistema funcionando completamen
 
 ---
 
-## 📥 Instalación de Requisitos Previos
+##  Instalación de Requisitos Previos
 
 ### Paso 1: Instalar Python
 
 #### Windows:
 1. Descargar Python desde https://www.python.org/downloads/
 2. Ejecutar el instalador
-3. ✅ **IMPORTANTE**: Marcar "Add Python to PATH"
+3.  **IMPORTANTE**: Marcar "Add Python to PATH"
 4. Click en "Install Now"
 5. Verificar instalación:
 ```cmd
@@ -90,7 +88,7 @@ mysql_secure_installation
 ### Paso 3: Verificar MySQL
 
 ```bash
-# Windows (PowerShell o CMD)
+# Windows 
 mysql -u root -p
 
 # Linux/Mac
@@ -101,7 +99,7 @@ Deberías ver el prompt de MySQL: `mysql>`
 
 ---
 
-## 📦 Configuración del Proyecto
+##  Configuración del Proyecto
 
 ### Paso 1: Crear Carpeta del Proyecto
 
@@ -160,7 +158,7 @@ Esto tomará unos minutos. Deberías ver mensajes de instalación exitosa.
 
 ---
 
-## 🗄️ Configuración de la Base de Datos
+##  Configuración de la Base de Datos
 
 ### Paso 1: Crear Base de Datos
 
@@ -194,7 +192,7 @@ EXIT;
 
 ---
 
-## ⚙️ Configuración de Variables de Entorno
+##  Configuración de Variables de Entorno
 
 ### Paso 1: Crear Archivo .env
 
@@ -238,7 +236,7 @@ Copiar el resultado al archivo `.env`
 
 ---
 
-## 🎯 Inicialización del Sistema
+##  Inicialización del Sistema
 
 ### Paso 1: Crear Tablas y Usuario Admin
 
@@ -267,7 +265,7 @@ mkdir -p uploads/comprobantes
 
 ---
 
-## ▶️ Primer Inicio
+##  Primer Inicio
 
 ### Paso 1: Iniciar la Aplicación
 
@@ -333,7 +331,7 @@ Usar credenciales por defecto:
 
 ---
 
-## 📦 Crear Ejecutable (Opcional)
+##  Crear Ejecutable (Opcional)
 
 Para crear un archivo `.exe` standalone:
 
@@ -364,7 +362,7 @@ Copiar la carpeta `dist/` completa al servidor o equipo destino.
 
 ---
 
-## 🔧 Solución de Problemas
+##  Solución de Problemas
 
 ### Problema: "ModuleNotFoundError: No module named 'X'"
 
@@ -437,7 +435,7 @@ app.run(host='0.0.0.0', port=5001, debug=True)
 
 ---
 
-## 📞 Obtener Ayuda
+##  Obtener Ayuda
 
 Si encuentras problemas no listados aquí:
 
@@ -448,7 +446,7 @@ Si encuentras problemas no listados aquí:
 
 ---
 
-## 🎓 Próximos Pasos
+##  Próximos Pasos
 
 Una vez que el sistema esté funcionando:
 
@@ -461,7 +459,7 @@ Una vez que el sistema esté funcionando:
 
 ---
 
-## ✅ Lista de Verificación Final
+##  Lista de Verificación Final
 
 Antes de usar en producción:
 
@@ -475,5 +473,3 @@ Antes de usar en producción:
 - [ ] Permisos de archivos verificados
 
 ---
-
-**¡Felicitaciones! El sistema está listo para usar.** 🎉

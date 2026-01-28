@@ -1,7 +1,6 @@
 from datetime import datetime
 from . import db
 
-
 class ItemRendicion(db.Model):
     """Modelo de Item de Rendición (gasto individual)"""
     __tablename__ = 'items_rendicion'
@@ -17,7 +16,7 @@ class ItemRendicion(db.Model):
     proveedor = db.Column(db.String(200), nullable=True)
     
     # Montos
-    monto = db.Column(db.Decimal(10, 2), nullable=False)
+    monto = db.Column(db.Numeric(10, 2), nullable=False)
     moneda = db.Column(db.String(3), default='CLP', nullable=False)
     
     # Documento

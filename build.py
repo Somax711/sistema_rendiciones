@@ -1,6 +1,3 @@
-#!/usr/bin/env python
-"""Script para crear ejecutable con PyInstaller"""
-
 import PyInstaller.__main__
 import os
 import shutil

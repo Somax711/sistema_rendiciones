@@ -5,6 +5,7 @@ from config import get_config
 from models import db, login_manager, User
 from utils.filters import register_filters
 
+
 def create_app():
     """Factory para crear la aplicación Flask"""
     app = Flask(__name__)
@@ -24,7 +25,12 @@ def create_app():
     
     @login_manager.user_loader
     def load_user(user_id):
-        return User.query.get(int(user_id))
+        if user_id is None:
+            return None
+        try:
+            return User.query.get(int(user_id))
+        except (ValueError, TypeError):
+            return None
     
     # Crear carpetas necesarias
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
@@ -69,28 +75,13 @@ def create_app():
             return redirect(url_for('dashboard.index'))
         return redirect(url_for('auth.login'))
     
-    # Manejadores de errores
-    @app.errorhandler(404)
-    def not_found(error):
-        return render_template('errors/404.html'), 404
-    
-    @app.errorhandler(403)
-    def forbidden(error):
-        return render_template('errors/403.html'), 403
-    
-    @app.errorhandler(500)
-    def internal_error(error):
-        db.session.rollback()
-        return render_template('errors/500.html'), 500
-    
-    # Comando para crear las tablas
+#Comando para crear las tablas
     @app.cli.command()
     def init_db():
-        """Inicializa la base de datos"""
-        db.create_all()
-        print('Base de datos inicializada correctamente')
+     db.create_all()
+    print('Base de datos inicializada correctamente')
     
-    # Comando para crear usuario admin
+# Comando para crear un usuario administrador
     @app.cli.command()
     def create_admin():
         """Crea un usuario administrador"""
@@ -122,12 +113,12 @@ def create_app():
 
 if __name__ == '__main__':
     app = create_app()
-    
-    # Crear tablas si no existen
+
+    import models
+
     with app.app_context():
         db.create_all()
-    
-    # Ejecutar aplicación
+
     app.run(
         host='0.0.0.0',
         port=5000,

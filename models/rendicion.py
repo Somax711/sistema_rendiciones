@@ -1,7 +1,6 @@
 from datetime import datetime
 from . import db
 
-
 class Rendicion(db.Model):
     """Modelo de Rendición de Gastos"""
     __tablename__ = 'rendiciones'
@@ -13,7 +12,8 @@ class Rendicion(db.Model):
     usuario_id = db.Column(db.Integer, db.ForeignKey('usuarios.id', ondelete='CASCADE'), 
                           nullable=False, index=True)
     
-    # Información de la rendición
+    # Información de la rendiciónpython app.py
+
     fecha_inicio = db.Column(db.Date, nullable=False)
     fecha_fin = db.Column(db.Date, nullable=False)
     descripcion = db.Column(db.Text, nullable=True)
@@ -26,8 +26,8 @@ class Rendicion(db.Model):
                       default='pendiente', nullable=False, index=True)
     
     # Montos
-    monto_total = db.Column(db.Decimal(10, 2), default=0.00, nullable=False)
-    monto_aprobado = db.Column(db.Decimal(10, 2), nullable=True)
+    monto_total = db.Column(db.Numeric(10, 2), default=0, nullable=False)
+    monto_aprobado = db.Column(db.Numeric(10, 2), nullable=True)
     
     # Aprobación
     aprobador_id = db.Column(db.Integer, db.ForeignKey('usuarios.id', ondelete='SET NULL'), 

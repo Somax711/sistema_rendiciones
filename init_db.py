@@ -30,7 +30,7 @@ def init_database():
             print("✓ Usuario administrador creado:")
             print("  Email: admin@primar.cl")
             print("  Contraseña: Admin123!")
-            print("\n⚠️  IMPORTANTE: Cambia esta contraseña después del primer login")
+            print("\n  IMPORTANTE: Cambia esta contraseña después del primer login")
         else:
             print("\n✓ El usuario administrador ya existe")
         

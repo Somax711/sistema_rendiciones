@@ -1,4 +1,3 @@
-# ⚡ Inicio Rápido - 5 Minutos
 
 ## Sistema de Rendiciones Flask
 
@@ -6,7 +5,7 @@ Si ya tienes Python y MySQL instalados, sigue estos pasos para tener el sistema 
 
 ---
 
-## 🚀 Pasos Rápidos
+##  Pasos Rápidos
 
 ### 1. Preparar Entorno (1 min)
 
@@ -81,7 +80,7 @@ Abrir navegador: **http://localhost:5000**
 
 ---
 
-## ✅ Verificación Rápida
+##  Verificación Rápida
 
 ### ¿Funcionó?
 - [ ] Ves la página de login
@@ -114,7 +113,7 @@ app.run(host='0.0.0.0', port=5001, debug=True)
 
 ---
 
-## 📋 Checklist Post-Instalación
+##  Checklist Post-Instalación
 
 Después de que funcione:
 
@@ -132,7 +131,7 @@ Después de que funcione:
 
 ---
 
-## 🎯 Próximos Pasos
+##  Próximos Pasos
 
 1. Lee `README.md` para documentación completa
 2. Lee `INSTALACION_PASO_A_PASO.md` para guía detallada
@@ -140,7 +139,7 @@ Después de que funcione:
 
 ---
 
-## 💡 Comandos Útiles
+##  Comandos Útiles
 
 ```bash
 # Ver logs
@@ -158,7 +157,7 @@ python init_db.py
 
 ---
 
-## 🆘 Ayuda Rápida
+##  Ayuda Rápida
 
 **Olvidé la contraseña de admin:**
 ```bash
@@ -181,7 +180,7 @@ mkdir -p uploads/comprobantes
 
 ---
 
-## 📱 Acceso desde Otros Dispositivos
+##  Acceso desde Otros Dispositivos
 
 Si quieres acceder desde otro dispositivo en tu red:
 
@@ -202,18 +201,14 @@ Si quieres acceder desde otro dispositivo en tu red:
 
 ---
 
-## 🎉 ¡Listo!
+##  ¡Listo!
 
 El sistema está funcionando. Ahora puedes:
 
-- ✅ Crear rendiciones
-- ✅ Gestionar usuarios
-- ✅ Aprobar/rechazar gastos
-- ✅ Generar reportes
-- ✅ Exportar a Excel
+-  Crear rendiciones
+-  Gestionar usuarios
+-  Aprobar/rechazar gastos
+-  Generar reportes
+-  Exportar a Excel
 
 **¿Necesitas más ayuda?** → Consulta la documentación completa en README.md
-
----
-
-**Tiempo total: ~5 minutos** ⏱️

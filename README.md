@@ -2,26 +2,26 @@
 
 Sistema completo de gestión de rendiciones (gastos) desarrollado en Python Flask. 
 
-## ✨ Características
+##  Características
 
 ### Autenticación y Seguridad
-- ✅ Login con usuario y contraseña
-- ✅ Recuperación de contraseña por email
-- ✅ Autenticación de dos factores (MFA/2FA) opcional
-- ✅ Encriptación de contraseñas con BCrypt
-- ✅ Sesiones seguras
+-  Login con usuario y contraseña
+-  Recuperación de contraseña por email
+-  Autenticación de dos factores (MFA/2FA) opcional
+-  Encriptación de contraseñas con BCrypt
+-  Sesiones seguras
 
 ### Gestión de Rendiciones
-- ✅ Crear, editar y eliminar rendiciones
-- ✅ Múltiples items por rendición
-- ✅ Carga de comprobantes (PDF, imágenes)
-- ✅ Estados: Pendiente, En Revisión, Aprobada, Rechazada, Pagada
-- ✅ Comentarios y observaciones
+-  Crear, editar y eliminar rendiciones
+-  Múltiples items por rendición
+-  Carga de comprobantes (PDF, imágenes)
+-  Estados: Pendiente, En Revisión, Aprobada, Rechazada, Pagada
+-  Comentarios y observaciones
 
 ### Sistema de Aprobaciones
-- ✅ Flujo de aprobación con roles
-- ✅ Notificaciones automáticas
-- ✅ Historial de aprobaciones
+-  Flujo de aprobación con roles
+-  Notificaciones automáticas
+-  Historial de aprobaciones
 
 ### Roles de Usuario
 - **Admin**: Control total del sistema
@@ -29,12 +29,12 @@ Sistema completo de gestión de rendiciones (gastos) desarrollado en Python Flas
 - **Usuario**: Crear y gestionar sus rendiciones
 
 ### Reportes
-- ✅ Exportación a Excel
-- ✅ Reportes por fecha, usuario, estado
-- ✅ Dashboard con estadísticas
-- ✅ Gráficos y métricas
+-  Exportación a Excel
+-  Reportes por fecha, usuario, estado
+-  Dashboard con estadísticas
+-  Gráficos y métricas
 
-## 🚀 Instalación Rápida
+##  Instalación Rápida
 
 ### Requisitos Previos
 
@@ -107,7 +107,7 @@ python app.py
 
 La aplicación estará disponible en: **http://localhost:5000**
 
-## 📦 Crear Ejecutable (Opcional)
+##  Crear Ejecutable (Opcional)
 
 Para crear un ejecutable standalone de Windows:
 
@@ -117,7 +117,7 @@ python build_exe.py
 
 El ejecutable se creará en `dist/SistemaRendiciones.exe`
 
-## 🗂️ Estructura del Proyecto
+##  Estructura del Proyecto
 
 ```
 sistema-rendiciones-flask/
@@ -268,16 +268,16 @@ with app.app_context():
 - Reportes completos
 - Configuración del sistema
 
-## 🔐 Seguridad
+##  Seguridad
 
 ### Implementada
 
-- ✅ Contraseñas hasheadas con BCrypt
-- ✅ Protección CSRF en todos los formularios
-- ✅ Validación de tipos de archivo
-- ✅ Sanitización de inputs
-- ✅ Sesiones con timeout
-- ✅ Headers de seguridad HTTP
+-  Contraseñas hasheadas con BCrypt
+-  Protección CSRF en todos los formularios
+-  Validación de tipos de archivo
+-  Sanitización de inputs
+-  Sesiones con timeout
+-  Headers de seguridad HTTP
 
 ### Recomendaciones Producción
 
@@ -288,7 +288,7 @@ with app.app_context():
 5. **Limitar intentos de login**
 6. **Monitoreo de logs**
 
-## 🐛 Solución de Problemas
+##  Solución de Problemas
 
 ### Error: "Can't connect to MySQL server"
 
@@ -327,7 +327,7 @@ chown -R www-data:www-data uploads/
 3. Verificar firewall/antivirus
 4. Revisar logs en consola
 
-## 📈 Despliegue en Producción
+##  Despliegue en Producción
 
 ### Opción 1: Con Gunicorn (Linux)
 
@@ -371,17 +371,17 @@ docker build -t sistema-rendiciones .
 docker run -p 5000:5000 -d sistema-rendiciones
 ```
 
-## 📝 Licencia
+##  Licencia
 
 Este proyecto es privado y propietario.
 
-## 🤝 Soporte
+##  Soporte
 
 Para reportar problemas o solicitar ayuda:
 - Crear un issue en el repositorio
 - Contactar al equipo de desarrollo
 
-## 📚 Recursos Adicionales
+##  Recursos Adicionales
 
 - [Flask Documentation](https://flask.palletsprojects.com/)
 - [SQLAlchemy Documentation](https://docs.sqlalchemy.org/)

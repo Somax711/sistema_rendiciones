@@ -38,7 +38,6 @@ def login():
             flash('Tu cuenta ha sido desactivada. Contacta al administrador.', 'error')
             return render_template('auth/login.html')
         
-        # Si tiene MFA habilitado, redirigir a verificación
         if user.mfa_habilitado:
             session['mfa_user_id'] = user.id
             session['mfa_remember'] = remember
@@ -120,11 +119,9 @@ def recuperar_password():
         
         user = User.query.filter_by(email=email).first()
         
-        # Siempre mostrar el mismo mensaje (seguridad)
         flash('Si el email existe, recibirás un enlace para recuperar tu contraseña', 'info')
         
         if user and user.activo:
-            # Generar token de recuperación
             token = secrets.token_urlsafe(32)
             user.token_recuperacion = token
             user.token_recuperacion_expira = datetime.utcnow() + timedelta(hours=1)

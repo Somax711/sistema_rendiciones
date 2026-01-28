@@ -8,14 +8,13 @@ class Config:
     """Configuración base de la aplicación"""
     
     # Configuración Flask
-    SECRET_KEY = os.getenv('SECRET_KEY', 'password1234')
+    SECRET_KEY = os.getenv('SECRET_KEY', 'password123')
     FLASK_ENV = os.getenv('FLASK_ENV', 'development')
     DEBUG = FLASK_ENV == 'development'
     
     # Base de datos
     SQLALCHEMY_DATABASE_URI = os.getenv(
-        'DATABASE_URL',
-        'mysql+pymysql://root:@localhost/rendiciones_primar'
+        'DATABASE_URL'
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
@@ -27,7 +26,7 @@ class Config:
     
     # Sesiones
     PERMANENT_SESSION_LIFETIME = timedelta(hours=12)
-    SESSION_COOKIE_SECURE = False  # Cambiado para desarrollo
+    SESSION_COOKIE_SECURE = False
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
     
@@ -46,7 +45,7 @@ class Config:
     MAIL_DEFAULT_SENDER = os.getenv('MAIL_DEFAULT_SENDER', 'noreply@primar.cl')
     
     # MFA
-    MFA_ISSUER_NAME = 'Sistema Rendiciones Primar'
+    MFA_ISSUER_NAME = 'Sistema Rendiciones '
     
     # Paginación
     ITEMS_PER_PAGE = 20

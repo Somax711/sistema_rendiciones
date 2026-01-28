@@ -4,50 +4,50 @@
 
 ---
 
-## 🎯 Resumen Ejecutivo
+##  Resumen Ejecutivo
 
 Este documento describe la estructura completa del proyecto **Sistema de Rendiciones** desarrollado en Python Flask como réplica del sistema ASP.NET Core original.
 
 ### Características Principales:
-- ✅ Sistema de autenticación completo con MFA
-- ✅ Gestión de rendiciones con múltiples items
-- ✅ Sistema de aprobaciones por roles
-- ✅ Notificaciones en tiempo real
-- ✅ Reportes y exportación a Excel
-- ✅ Dashboard personalizado por rol
-- ✅ Subida de comprobantes
+-  Sistema de autenticación completo con MFA
+-  Gestión de rendiciones con múltiples items
+-  Sistema de aprobaciones por roles
+-  Notificaciones en tiempo real
+-  Reportes y exportación a Excel
+-  Dashboard personalizado por rol
+-  Subida de comprobantes
 
 ---
 
-## 📂 Estructura de Archivos
+##  Estructura de Archivos
 
 ```
 sistema-rendiciones-flask/
 │
-├── 📄 app.py                           # Aplicación Flask principal
-├── 📄 config.py                        # Configuraciones del sistema
-├── 📄 requirements.txt                 # Dependencias Python
-├── 📄 .env                            # Variables de entorno (crear desde .env.example)
-├── 📄 .env.example                    # Plantilla de variables de entorno
-├── 📄 .gitignore                      # Archivos a ignorar en Git
+├──  app.py                           # Aplicación Flask principal
+├──  config.py                        # Configuraciones del sistema
+├──  requirements.txt                 # Dependencias Python
+├──  .env                            # Variables de entorno (crear desde .env.example)
+├──  .env.example                    # Plantilla de variables de entorno
+├──  .gitignore                      # Archivos a ignorar en Git
 │
-├── 📄 init_db.py                      # Script de inicialización de BD
-├── 📄 create_admin.py                 # Script para crear usuarios admin
-├── 📄 build_exe.py                    # Script para crear ejecutable
-├── 📄 database_schema.sql             # Estructura completa de BD
+├──  init_db.py                      # Script de inicialización de BD
+├──  create_admin.py                 # Script para crear usuarios admin
+├──  build_exe.py                    # Script para crear ejecutable
+├──  database_schema.sql             # Estructura completa de BD
 │
-├── 📄 README.md                       # Documentación principal
-├── 📄 INSTALACION_PASO_A_PASO.md     # Guía de instalación detallada
-├── 📄 ESTRUCTURA_COMPLETA_PROYECTO.md # Este archivo
+├──  README.md                       # Documentación principal
+├──  INSTALACION_PASO_A_PASO.md     # Guía de instalación detallada
+├──  ESTRUCTURA_COMPLETA_PROYECTO.md # Este archivo
 │
-├── 📁 models/                         # Modelos de Base de Datos
+├──  models/                         # Modelos de Base de Datos
 │   ├── __init__.py                   # Inicialización de modelos
 │   ├── user.py                       # Modelo Usuario
 │   ├── rendicion.py                  # Modelo Rendición
 │   ├── item_rendicion.py             # Modelo Item de Rendición
 │   └── notificacion.py               # Modelo Notificación
 │
-├── 📁 routes/                         # Controladores/Rutas
+├──  routes/                         # Controladores/Rutas
 │   ├── __init__.py                   # Registro de blueprints
 │   ├── auth.py                       # Autenticación y login
 │   ├── dashboard.py                  # Dashboard principal
@@ -57,76 +57,76 @@ sistema-rendiciones-flask/
 │   ├── reportes.py                   # Generación de reportes
 │   └── notificaciones.py             # Sistema de notificaciones
 │
-├── 📁 templates/                      # Plantillas HTML (Jinja2)
+├──  templates/                      # Plantillas HTML (Jinja2)
 │   ├── layout.html                   # Template base
 │   │
-│   ├── 📁 auth/                      # Autenticación
+│   ├──  auth/                      # Autenticación
 │   │   ├── login.html               # Página de login
 │   │   ├── recuperar.html           # Recuperar contraseña
 │   │   ├── reset_password.html      # Restablecer contraseña
 │   │   ├── mfa.html                 # Verificación MFA
 │   │   └── perfil.html              # Perfil de usuario
 │   │
-│   ├── 📁 dashboard/                 # Dashboards
+│   ├──  dashboard/                 # Dashboards
 │   │   ├── admin.html               # Dashboard admin
 │   │   ├── aprobador.html           # Dashboard aprobador
 │   │   └── usuario.html             # Dashboard usuario
 │   │
-│   ├── 📁 rendiciones/               # Rendiciones
+│   ├──  rendiciones/               # Rendiciones
 │   │   ├── index.html               # Lista de rendiciones
 │   │   ├── crear.html               # Crear rendición
 │   │   ├── editar.html              # Editar rendición
 │   │   └── detalle.html             # Detalle de rendición
 │   │
-│   ├── 📁 aprobaciones/              # Aprobaciones
+│   ├──  aprobaciones/              # Aprobaciones
 │   │   ├── index.html               # Lista pendientes
 │   │   ├── revisar.html             # Revisar rendición
 │   │   └── historial.html           # Historial
 │   │
-│   ├── 📁 usuarios/                  # Usuarios
+│   ├──  usuarios/                  # Usuarios
 │   │   ├── index.html               # Lista usuarios
 │   │   ├── crear.html               # Crear usuario
 │   │   ├── editar.html              # Editar usuario
 │   │   └── detalle.html             # Detalle usuario
 │   │
-│   ├── 📁 reportes/                  # Reportes
+│   ├──  reportes/                  # Reportes
 │   │   ├── index.html               # Menú reportes
 │   │   ├── rendiciones.html         # Reporte rendiciones
 │   │   └── estadisticas.html        # Estadísticas
 │   │
-│   ├── 📁 notificaciones/            # Notificaciones
+│   ├──  notificaciones/            # Notificaciones
 │   │   └── index.html               # Lista notificaciones
 │   │
-│   ├── 📁 emails/                    # Templates de email
+│   ├──  emails/                    # Templates de email
 │   │   ├── reset_password.html      # Email recuperación
 │   │   ├── nueva_rendicion.html     # Email nueva rendición
 │   │   ├── rendicion_aprobada.html  # Email aprobada
 │   │   └── rendicion_rechazada.html # Email rechazada
 │   │
-│   └── 📁 errors/                    # Páginas de error
+│   └──  errors/                    # Páginas de error
 │       ├── 403.html                 # Acceso denegado
 │       ├── 404.html                 # No encontrado
 │       └── 500.html                 # Error servidor
 │
-├── 📁 static/                         # Archivos estáticos
-│   ├── 📁 css/                       # Estilos
+├──  static/                         # Archivos estáticos
+│   ├──  css/                       # Estilos
 │   │   ├── bootstrap.min.css        # Bootstrap 5
 │   │   └── custom.css               # Estilos personalizados
 │   │
-│   ├── 📁 js/                        # JavaScript
+│   ├──  js/                        # JavaScript
 │   │   ├── jquery.min.js            # jQuery
 │   │   ├── bootstrap.bundle.min.js  # Bootstrap JS
 │   │   └── main.js                  # JavaScript principal
 │   │
-│   └── 📁 images/                    # Imágenes
+│   └──  images/                    # Imágenes
 │       ├── logo.png                 # Logo del sistema
 │       └── logo.ico                 # Favicon
 │
-├── 📁 uploads/                        # Archivos subidos
-│   └── 📁 comprobantes/              # Comprobantes de gastos
+├──  uploads/                        # Archivos subidos
+│   └──  comprobantes/              # Comprobantes de gastos
 │       └── .gitkeep                 # Mantener carpeta en Git
 │
-└── 📁 utils/                          # Utilidades
+└──  utils/                          # Utilidades
     ├── __init__.py                   # Exportación de utilidades
     ├── decorators.py                 # Decoradores personalizados
     ├── email.py                      # Envío de emails
@@ -135,7 +135,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 🔑 Archivos Principales
+##  Archivos Principales
 
 ### 1. app.py
 **Propósito**: Punto de entrada de la aplicación
@@ -167,7 +167,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 📊 Modelos de Base de Datos
+##  Modelos de Base de Datos
 
 ### User (Usuario)
 - Autenticación y autorización
@@ -194,7 +194,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 🛣️ Rutas Principales
+##  Rutas Principales
 
 ### Autenticación (`/auth`)
 - `/auth/login` - Login
@@ -241,7 +241,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 🎨 Frontend
+##  Frontend
 
 ### Tecnologías
 - **Bootstrap 5**: Framework CSS
@@ -260,7 +260,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 🔐 Seguridad Implementada
+##  Seguridad Implementada
 
 ### Autenticación
 - Contraseñas hasheadas con BCrypt
@@ -282,7 +282,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 📧 Sistema de Notificaciones
+##  Sistema de Notificaciones
 
 ### Tipos
 - **In-app**: Notificaciones en el sistema
@@ -296,7 +296,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 📈 Reportes y Exportaciones
+##  Reportes y Exportaciones
 
 ### Reportes Disponibles
 1. **Reporte de Rendiciones**: Con filtros por fecha, estado, usuario
@@ -311,7 +311,7 @@ sistema-rendiciones-flask/
 
 ---
 
-## 🚀 Deployment
+##  Deployment
 
 ### Desarrollo
 ```bash
@@ -343,7 +343,7 @@ CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "app:app"]
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Usuarios de Prueba
 ```
@@ -362,7 +362,7 @@ Usuario:
 
 ---
 
-## 📝 Logs y Debugging
+##  Logs y Debugging
 
 ### Logs en Desarrollo
 Los logs se muestran en consola con nivel DEBUG
@@ -380,7 +380,7 @@ logging.basicConfig(
 
 ---
 
-## 🔄 Flujo de Trabajo
+##  Flujo de Trabajo
 
 ### Flujo de Rendición
 ```
@@ -397,26 +397,21 @@ logging.basicConfig(
 
 ---
 
-## 🎯 Próximos Pasos Sugeridos
+##  Próximos Pasos Sugeridos
 
 ### Mejoras Futuras
-1. ✅ API REST completa
-2. ✅ Tests automatizados
-3. ✅ CI/CD pipeline
-4. ✅ Exportación a PDF
-5. ✅ Dashboard con gráficos interactivos (Chart.js)
-6. ✅ App móvil
-7. ✅ Integración con ERP
-8. ✅ Firma digital
+1.  API REST completa
+2.  Tests automatizados
+3.  CI/CD pipeline
+4.  Exportación a PDF
+5.  Dashboard con gráficos interactivos (Chart.js)
+6.  App móvil
+7.  Integración con ERP
+8.  Firma digital
 
 ---
 
-## 📞 Soporte
-
+##  Soporte
 Para más información, consultar:
 - **README.md**: Documentación general
 - **INSTALACION_PASO_A_PASO.md**: Guía detallada de instalación
-
----
-
-**Fin del documento**

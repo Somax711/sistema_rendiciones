@@ -1,5 +1,5 @@
 from datetime import datetime
-from .. import db
+from . import db
 
 
 class Notificacion(db.Model):
@@ -28,9 +28,9 @@ class Notificacion(db.Model):
     # Auditoría
     fecha_creacion = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     
-    # Relaciones
+     # Relaciones
     usuario = db.relationship('User', back_populates='notificaciones')
-    rendicion = db.relationship('Rendicion', backref='notificaciones')
+    rendicion = db.relationship('Rendicion')
     
     def marcar_leida(self):
         """Marca la notificación como leída"""

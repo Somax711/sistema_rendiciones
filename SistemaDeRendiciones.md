@@ -1,9 +1,9 @@
-# Sistema de Rendiciones - Python Flask (Réplica Completa)
+# Sistema de Rendiciones - Python Flask 
 
-## 📋 Descripción
-Sistema completo de gestión de rendiciones (gastos) con autenticación, roles de usuario, aprobaciones, notificaciones y generación de reportes. Réplica exacta del sistema ASP.NET Core a Python Flask.
+##  Descripción
+Sistema completo de gestión de rendiciones (gastos) con autenticación, roles de usuario, aprobaciones, notificaciones y generación de reportes.
 
-## 🎯 Características Principales
+##  Características Principales
 
 ### Autenticación y Seguridad
 - Login con usuario y contraseña (encriptación BCrypt)
@@ -129,7 +129,7 @@ python build_exe.py
 # El ejecutable estará en: dist/SistemaRendiciones.exe
 ```
 
-## 📁 Estructura del Proyecto
+##  Estructura del Proyecto
 
 ```
 sistema-rendiciones-flask/
@@ -197,7 +197,7 @@ sistema-rendiciones-flask/
     └── init_schema.sql
 ```
 
-## 👤 Credenciales Predeterminadas
+##  Credenciales Predeterminadas
 
 Después de la instalación:
 
@@ -207,18 +207,18 @@ Contraseña: Admin123!
 Rol: Administrador
 ```
 
-## 🔐 Seguridad Implementada
+##  Seguridad Implementada
 
-- ✅ Contraseñas hasheadas con BCrypt
-- ✅ Protección contra inyección SQL (SQLAlchemy ORM)
-- ✅ Protección CSRF en formularios
-- ✅ Validación de tipos de archivo
-- ✅ Límite de tamaño de archivos
-- ✅ Sesiones con timeout
-- ✅ Sanitización de inputs
-- ✅ Headers de seguridad HTTP
+-  Contraseñas hasheadas con BCrypt
+-  Protección contra inyección SQL (SQLAlchemy ORM)
+-  Protección CSRF en formularios
+-  Validación de tipos de archivo
+-  Límite de tamaño de archivos
+-  Sesiones con timeout
+-  Sanitización de inputs
+-  Headers de seguridad HTTP
 
-## 📊 Flujo de Trabajo
+##  Flujo de Trabajo
 
 1. **Usuario** crea una rendición con ítems y comprobantes
 2. **Usuario** envía la rendición a revisión
@@ -258,7 +258,7 @@ COPY . .
 CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "app:app"]
 ```
 
-## 📝 Notas Importantes
+##  Notas Importantes
 
 1. **Cambiar SECRET_KEY** en producción
 2. **Configurar backup** automático de la base de datos
@@ -266,7 +266,7 @@ CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "app:app"]
 4. **Firewall** para proteger puerto de base de datos
 5. **Logs** configurados para auditoría
 
-## 🐛 Solución de Problemas
+##  Solución de Problemas
 
 ### Error de conexión a BD
 ```bash
@@ -291,17 +291,16 @@ rm -rf build/ dist/
 python build_exe.py
 ```
 
-## 📧 Soporte
+##  Soporte
 
 Para reportar problemas o sugerencias, crear un issue en el repositorio.
 
 ---
-
-## 📦 Archivos Creados - Lista Completa
+##  Archivos Creados - Lista Completa
 
 He creado todos los archivos necesarios para el sistema. Aquí está la lista organizada:
 
-### 🔧 Configuración Base (6 archivos)
+###  Configuración Base (6 archivos)
 1. `requirements.txt` - Todas las dependencias
 2. `config.py` - Configuraciones del sistema
 3. `.env.example` - Plantilla de variables de entorno
@@ -309,14 +308,14 @@ He creado todos los archivos necesarios para el sistema. Aquí está la lista or
 5. `app.py` - Aplicación principal Flask
 6. `database_schema.sql` - Estructura completa de BD
 
-### 🗄️ Modelos (5 archivos)
+###  Modelos (5 archivos)
 7. `models/__init__.py` - Inicialización
 8. `models/user.py` - Modelo Usuario
 9. `models/rendicion.py` - Modelo Rendición
 10. `models/item_rendicion.py` - Modelo Item
 11. `models/notificacion.py` - Modelo Notificación
 
-### 🛣️ Rutas/Controladores (8 archivos)
+###  Rutas/Controladores (8 archivos)
 12. `routes/__init__.py` - Registro de blueprints
 13. `routes/auth.py` - Autenticación completa
 14. `routes/dashboard.py` - Dashboard por rol
@@ -326,39 +325,39 @@ He creado todos los archivos necesarios para el sistema. Aquí está la lista or
 18. `routes/reportes.py` - Reportes y Excel
 19. `routes/notificaciones.py` - Notificaciones
 
-### 🎨 Templates HTML (Debes crear según estructura)
+###  Templates HTML (Debes crear según estructura)
 - `templates/layout.html` - Base
 - `templates/auth/login.html` - Login
 - `templates/dashboard/usuario.html` - Dashboard
 - `templates/rendiciones/crear.html` - Crear rendición
 - (Y otros según necesidad)
 
-### 💼 Utilidades (4 archivos)
+###  Utilidades (4 archivos)
 20. `utils/__init__.py` - Exportaciones
 21. `utils/decorators.py` - Decoradores
 22. `utils/email.py` - Envío emails
 23. `utils/filters.py` - Filtros Jinja2
 
-### 🎯 Scripts (3 archivos)
+###  Scripts (3 archivos)
 24. `init_db.py` - Inicializar BD
 25. `create_admin.py` - Crear admin
 26. `build_exe.py` - Crear ejecutable
 
-### 🎨 Frontend (3 archivos)
+###  Frontend (3 archivos)
 27. `static/css/custom.css` - Estilos
 28. `static/js/main.js` - JavaScript
 29. (Bootstrap y jQuery desde CDN)
 
-### 📚 Documentación (5 archivos)
+###  Documentación (5 archivos)
 30. `README.md` - Documentación principal
 31. `INSTALACION_PASO_A_PASO.md` - Guía instalación
 32. `ESTRUCTURA_COMPLETA_PROYECTO.md` - Arquitectura
 33. `QUICK_START.md` - Inicio rápido
 34. Este archivo de resumen
 
-### 📋 Total: 34 archivos base + templates adicionales
+###  Total: 34 archivos base + templates adicionales
 
-## 🚀 Pasos para Usar
+##  Pasos para Usar
 
 1. **Crear estructura de carpetas**:
 ```bash
@@ -374,22 +373,22 @@ mkdir uploads/comprobantes
 
 3. **Seguir la guía**: `QUICK_START.md` o `INSTALACION_PASO_A_PASO.md`
 
-## ✨ Lo que Incluye
+##  Lo que Incluye
 
-✅ **Backend completo** en Flask
-✅ **Base de datos** MySQL con ORM
-✅ **Autenticación** con MFA
-✅ **Sistema de roles** (Admin, Aprobador, Usuario)
-✅ **CRUD completo** de rendiciones
-✅ **Subida de archivos** con validación
-✅ **Sistema de notificaciones** en tiempo real
-✅ **Reportes** con exportación Excel
-✅ **Email** para recuperación
-✅ **Frontend** responsive con Bootstrap
-✅ **Seguridad** completa (CSRF, BCrypt, etc.)
-✅ **Documentación** exhaustiva
+ **Backend completo** en Flask
+ **Base de datos** MySQL con ORM
+ **Autenticación** con MFA
+ **Sistema de roles** (Admin, Aprobador, Usuario)
+ **CRUD completo** de rendiciones
+ **Subida de archivos** con validación
+ **Sistema de notificaciones** en tiempo real
+ **Reportes** con exportación Excel
+ **Email** para recuperación
+ **Frontend** responsive con Bootstrap
+ **Seguridad** completa (CSRF, BCrypt, etc.)
+ **Documentación** exhaustiva
 
-## 🎯 Características Especiales
+##  Características Especiales
 
 - Réplica exacta del sistema ASP.NET Core
 - Código limpio y bien documentado
@@ -398,7 +397,7 @@ mkdir uploads/comprobantes
 - Compatible con Windows/Linux/Mac
 - Puede convertirse en ejecutable
 
-## 📞 Siguiente Paso
+##  Siguiente Paso
 
 **Lee QUICK_START.md para empezar en 5 minutos!**
 

@@ -4,10 +4,10 @@
 -- ================================================
 
 -- Crear base de datos
-CREATE DATABASE IF NOT EXISTS rendiciones_primar 
+CREATE DATABASE IF NOT EXISTS sistema_rendiciones
 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-USE rendiciones_primar;
+USE rendiciones_user;
 
 -- ================================================
 -- TABLA: usuarios
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     activo BOOLEAN NOT NULL DEFAULT TRUE,
     email_verificado BOOLEAN NOT NULL DEFAULT FALSE,
     
-    -- MFA (Autenticación de dos factores)
+    -- MFA
     mfa_habilitado BOOLEAN NOT NULL DEFAULT FALSE,
     mfa_secret VARCHAR(32) NULL,
     
@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS notificaciones (
     tipo ENUM('info', 'success', 'warning', 'error') 
          NOT NULL DEFAULT 'info',
     
-    -- Referencia a rendición (opcional)
+    -- Referencia a rendición
     rendicion_id INT NULL,
     
     -- Estado
@@ -234,7 +234,7 @@ FROM usuarios u
 LEFT JOIN rendiciones r ON u.id = r.usuario_id;
 
 -- ================================================
--- PROCEDIMIENTOS ALMACENADOS (Opcional)
+-- PROCEDIMIENTOS ALMACENADOS
 -- ================================================
 
 DELIMITER //
@@ -282,7 +282,6 @@ DELIMITER ;
 
 DELIMITER //
 
--- Trigger para actualizar monto total al insertar/actualizar item
 CREATE TRIGGER trg_actualizar_monto_total_insert
 AFTER INSERT ON items_rendicion
 FOR EACH ROW

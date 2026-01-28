@@ -4,7 +4,6 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import pyotp
 from . import db
 
-
 class User(UserMixin, db.Model):
     """Modelo de Usuario"""
     __tablename__ = 'usuarios'
@@ -20,7 +19,7 @@ class User(UserMixin, db.Model):
     activo = db.Column(db.Boolean, default=True, nullable=False)
     email_verificado = db.Column(db.Boolean, default=False, nullable=False)
     
-    # MFA (Autenticación de dos factores)
+    # MFA 
     mfa_habilitado = db.Column(db.Boolean, default=False, nullable=False)
     mfa_secret = db.Column(db.String(32), nullable=True)
     
@@ -38,15 +37,21 @@ class User(UserMixin, db.Model):
     telefono = db.Column(db.String(20), nullable=True)
     departamento = db.Column(db.String(100), nullable=True)
     cargo = db.Column(db.String(100), nullable=True)
-    
+  
     # Relaciones
-    rendiciones = db.relationship('Rendicion', back_populates='usuario', 
-                                 cascade='all, delete-orphan', lazy='dynamic')
+    rendiciones = db.relationship('Rendicion', 
+                             foreign_keys='Rendicion.usuario_id',
+                             back_populates='usuario', 
+                             cascade='all, delete-orphan', 
+                             lazy='dynamic')
     rendiciones_aprobadas = db.relationship('Rendicion', 
-                                           foreign_keys='Rendicion.aprobador_id',
-                                           back_populates='aprobador', lazy='dynamic')
-    notificaciones = db.relationship('Notificacion', back_populates='usuario',
-                                    cascade='all, delete-orphan', lazy='dynamic')
+                                       foreign_keys='Rendicion.aprobador_id',
+                                       back_populates='aprobador', 
+                                       lazy='dynamic')
+    notificaciones = db.relationship('Notificacion', 
+                                back_populates='usuario',
+                                cascade='all, delete-orphan', 
+                                lazy='dynamic')
     
     def set_password(self, password):
         """Establece la contraseña hasheada"""
@@ -90,8 +95,11 @@ class User(UserMixin, db.Model):
         return self.rol in ['admin', 'aprobador']
     
     def get_notificaciones_no_leidas(self):
-        """Obtiene el número de notificaciones no leídas"""
-        return self.notificaciones.filter_by(leida=False).count()
+        """Obtiene el conteo de notificaciones no leídas"""
+        return Notificacion.query.filter_by(
+            usuario_id=self.id,
+            leida=False
+        ).count()
     
     def __repr__(self):
         return f'<User {self.email}>'
