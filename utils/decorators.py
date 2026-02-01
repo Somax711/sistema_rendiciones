@@ -60,3 +60,31 @@ def check_rendicion_ownership(f):
         
         return f(*args, **kwargs)
     return decorated_function
+
+
+def role_required(roles):
+    """
+    Decorador para requerir roles específicos
+    
+    Args:
+        roles: Lista de roles permitidos, ej: ['admin', 'aprobador']
+    
+    Uso:
+        @role_required(['admin', 'aprobador'])
+        def vista_para_admin_y_aprobador():
+            ...
+    """
+    def decorator(f):
+        @wraps(f)
+        def decorated_function(*args, **kwargs):
+            if not current_user.is_authenticated:
+                flash('Debes iniciar sesión para acceder a esta página', 'warning')
+                return redirect(url_for('auth.login'))
+            
+            if current_user.rol not in roles:
+                flash('No tienes permiso para acceder a esta página', 'danger')
+                abort(403)
+            
+            return f(*args, **kwargs)
+        return decorated_function
+    return decorator

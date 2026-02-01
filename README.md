@@ -1,7 +1,6 @@
 #Sistema de Rendiciones - Flask
 
 Sistema completo de gestión de rendiciones (gastos) desarrollado en Python Flask. 
-
 ##  Características
 
 ### Autenticación y Seguridad

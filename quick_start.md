@@ -1,8 +1,4 @@
-
 ## Sistema de Rendiciones Flask
-
-##  Pasos Rápidos
-
 ### 1. Preparar Entorno
 
 ```bash
@@ -13,6 +9,7 @@ mkdir sistema-rendiciones && cd sistema-rendiciones
 python -m venv venv
 
 # Activar entorno virtual
+
 # Windows:
 venv\Scripts\activate
 # Linux/Mac:
@@ -104,7 +101,6 @@ Cambiar puerto en `app.py` línea final:
 ```python
 app.run(host='0.0.0.0', port=5001, debug=True)
 ```
-
 ---
 
 ##  Checklist Post-Instalación
@@ -154,9 +150,11 @@ python init_db.py
 ##  Ayuda Rápida
 
 **Olvidé la contraseña de admin:**
+
 ```bash
 # Recrear usuario admin
 python init_db.py
+
 # Esto recreará el usuario con password: Admin1234!
 ```
 

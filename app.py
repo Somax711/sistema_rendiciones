@@ -4,6 +4,7 @@ from flask_login import current_user
 from config import get_config
 from models import db, login_manager, User
 from utils.filters import register_filters
+from routes.download import download_bp  
 
 
 def create_app():
@@ -52,6 +53,7 @@ def create_app():
     app.register_blueprint(usuarios_bp)
     app.register_blueprint(reportes_bp)
     app.register_blueprint(notificaciones_bp)
+    app.register_blueprint(download_bp)  #  Blueprint de descargas
     
     # Registrar filtros personalizados
     register_filters(app)
@@ -75,13 +77,14 @@ def create_app():
             return redirect(url_for('dashboard.index'))
         return redirect(url_for('auth.login'))
     
-#Comando para crear las tablas
+    # Comando para crear las tablas
     @app.cli.command()
     def init_db():
-     db.create_all()
-    print('Base de datos inicializada correctamente')
+        """Inicializa la base de datos"""
+        db.create_all()
+        print('Base de datos inicializada correctamente')
     
-# Comando para crear un usuario administrador
+    # Comando para crear un usuario administrador
     @app.cli.command()
     def create_admin():
         """Crea un usuario administrador"""

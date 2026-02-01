@@ -25,7 +25,7 @@ def index():
     
     query = Rendicion.query
     
-    # Filtrar por usuario (si no es admin/aprobador)
+    # Filtrar por usuario 
     if not current_user.can_approve():
         query = query.filter_by(usuario_id=current_user.id)
     
@@ -152,6 +152,22 @@ def crear():
             return redirect(url_for('rendiciones.crear'))
     
     return render_template('rendiciones/crear.html', tipos_gasto=ItemRendicion.TIPOS_GASTO)
+
+
+@rendiciones_bp.route('/<int:id>')
+@login_required
+def ver(id):
+    """Ver detalle de una rendición"""
+    rendicion = Rendicion.query.get_or_404(id)
+    
+    # Verificar permisos
+    if current_user.rol == 'usuario':
+        if rendicion.usuario_id != current_user.id:
+            flash('No tienes permiso para ver esta rendición', 'danger')
+            abort(403)
+    
+    return render_template('rendiciones/ver.html', rendicion=rendicion)
+
 
 
 @rendiciones_bp.route('/<int:id>')
