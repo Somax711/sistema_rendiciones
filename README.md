@@ -118,7 +118,6 @@ python app.py
 La aplicación estará disponible en: **http://localhost:5000**
 
 ##  Crear Ejecutable (Opcional)
-##  Crear Ejecutable (Opcional)
 
 Para crear un ejecutable standalone de Windows:
 
@@ -128,7 +127,6 @@ python build_exe.py
 
 El ejecutable se creará en `dist/SistemaRendiciones.exe`
 
-##  Estructura del Proyecto
 ##  Estructura del Proyecto
 
 ```
@@ -307,7 +305,6 @@ with app.app_context():
 6. **Monitoreo de logs**
 
 ##  Solución de Problemas
-##  Solución de Problemas
 
 ### Error: "Can't connect to MySQL server"
 
@@ -390,12 +387,12 @@ docker build -t sistema-rendiciones .
 docker run -p 5000:5000 -d sistema-rendiciones
 ```
 
-##  Licencia
+
 ##  Licencia
 
 Este proyecto es privado y propietario.
 
-##  Soporte
+
 ##  Soporte
 
 Para reportar problemas o solicitar ayuda:
